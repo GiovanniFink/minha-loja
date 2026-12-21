@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Loja – Peça pelo celular em poucos toques</title>
+  <meta name="description" content="Escolha seus produtos, monte o pedido e finalize direto no WhatsApp.">
+  <meta name="theme-color" content="#d4381a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Minha Loja">
+  <meta property="og:description" content="Escolha seus produtos, monte o pedido e finalize direto no WhatsApp.">
+  <meta property="og:image" content="img/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/inicio.js"></script>
+</head>
+<body>
+  <a class="pular" href="#produtos">Pular para os produtos</a>
+
+  <header class="topo" id="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="#inicio" aria-label="Início">
+        <span class="marca__logo" aria-hidden="true" data-marca-inicial>M</span>
+        <span class="marca__nome" data-site="nome">Minha Loja</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#produtos">Produtos</a>
+        <a href="#como-comprar">Como comprar</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="topo__acoes">
+        <button class="btn-carrinho" type="button" id="abrirCarrinho" aria-label="Abrir carrinho">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></svg>
+          <span class="btn-carrinho__qtd" id="contadorCarrinho" hidden>0</span>
+        </button>
+        <button class="btn-menu" type="button" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="etiqueta" data-site="hero.etiqueta"></p>
+          <h1 data-site="hero.titulo"></h1>
+          <p class="hero__sub" data-site="hero.texto"></p>
+          <div class="hero__botoes">
+            <a class="btn btn--primario" href="#produtos" data-site="hero.botaoPrincipal"></a>
+            <a class="btn btn--contorno" href="#contato" data-whats="contato" data-site="hero.botaoSecundario" target="_blank" rel="noopener"></a>
+          </div>
+          <ul class="hero__selos" id="selos"></ul>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__forma"></div>
+          <div class="hero__cartao hero__cartao--a" id="heroA"></div>
+          <div class="hero__cartao hero__cartao--b" id="heroB"></div>
+          <div class="hero__chip">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.500l1.600-5.400A8.500 8.500 0 1 1 21 11.500Z"/></svg>
+            Pedido pelo WhatsApp
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="produtos">
+      <div class="container">
+        <div class="secao__cab">
+          <h2>Produtos</h2>
+          <p class="secao__sub">Toque em adicionar e finalize quando quiser.</p>
+        </div>
+
+        <div class="filtros">
+          <label class="busca">
+            <span class="sr-only">Buscar produto</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="busca" placeholder="Buscar produto" autocomplete="off">
+          </label>
+          <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+        </div>
+
+        <div class="grade" id="grade" aria-live="polite"></div>
+        <p class="vazio" id="vazio" hidden>Nenhum produto encontrado. Tente outra busca.</p>
+      </div>
+    </section>
+
+    <section class="secao secao--tom" id="como-comprar">
+      <div class="container">
+        <div class="secao__cab">
+          <h2>Como comprar</h2>
+          <p class="secao__sub">Três passos, do celular ao seu pedido.</p>
+        </div>
+        <ol class="passos">
+          <li class="passo reveal"><span class="passo__num">1</span><h3>Escolha</h3><p>Navegue pelos produtos e adicione ao carrinho.</p></li>
+          <li class="passo reveal"><span class="passo__num">2</span><h3>Envie o pedido</h3><p>Toque em finalizar: a mensagem já sai pronta no WhatsApp.</p></li>
+          <li class="passo reveal"><span class="passo__num">3</span><h3>Combine e receba</h3><p data-site="pagamento"></p></li>
+        </ol>
+        <p class="nota" data-site="entrega"></p>
+      </div>
+    </section>
+
+    <section class="secao" id="depoimentos" hidden>
+      <div class="container">
+        <div class="secao__cab"><h2>Quem comprou, recomenda</h2></div>
+        <div class="depoimentos" id="listaDepoimentos"></div>
+      </div>
+    </section>
+
+    <section class="secao" id="duvidas">
+      <div class="container container--estreito">
+        <div class="secao__cab"><h2>Dúvidas frequentes</h2></div>
+        <div class="faq" id="faq"></div>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <div class="container contato__caixa">
+        <div>
+          <h2>Ficou com alguma dúvida?</h2>
+          <p>Fale com a gente. Respondemos o quanto antes.</p>
+        </div>
+        <a class="btn btn--claro" data-whats="contato" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__linha">
+      <div>
+        <strong data-site="nome"></strong>
+        <p class="rodape__peq" data-site="descricao"></p>
+      </div>
+      <ul class="rodape__lista" id="rodapeLista"></ul>
+    </div>
+    <div class="container rodape__fim">
+      <small>© <span id="ano"></span> <span data-site="nome"></span>. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <!-- Carrinho -->
+  <div class="fundo" id="fundo" hidden></div>
+  <aside class="carrinho" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="tituloCarrinho" aria-hidden="true">
+    <div class="carrinho__cab">
+      <h2 id="tituloCarrinho">Seu carrinho</h2>
+      <button class="icone-btn" type="button" id="fecharCarrinho" aria-label="Fechar carrinho">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="carrinho__corpo">
+      <p class="carrinho__vazio" id="carrinhoVazio">Seu carrinho está vazio.<br>Escolha um produto para começar.</p>
+      <ul class="itens" id="itens"></ul>
+    </div>
+    <div class="carrinho__pe" id="carrinhoPe" hidden>
+      <div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+      <label class="campo">
+        <span>Seu nome (opcional)</span>
+        <input type="text" id="nomeCliente" autocomplete="name" maxlength="60">
+      </label>
+      <label class="campo">
+        <span>Observação (opcional)</span>
+        <textarea id="obsCliente" rows="2" maxlength="200" placeholder="Ex.: cor, tamanho, horário"></textarea>
+      </label>
+      <a class="btn btn--primario btn--cheio" id="finalizar" target="_blank" rel="noopener" hidden>Finalizar pelo WhatsApp</a>
+      <p class="nota nota--peq" id="avisoSemWhats" hidden>O pedido pelo WhatsApp será liberado em breve.</p>
+      <button class="link" type="button" id="limpar">Esvaziar carrinho</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
