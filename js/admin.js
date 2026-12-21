@@ -346,7 +346,7 @@
     c.appendChild(ul);
     var pend = itens.filter(function (i) { return !i.ok; }).length;
     c.appendChild(el("p", "ajuda", pend ? pend + " item(ns) pendente(s)." : "Tudo certo por aqui."));
-    c.appendChild(el("div", "nota", "Lembrete: o GitHub Pages não permite lojas de verdade (uso comercial). Para vender, publique os mesmos arquivos no Cloudflare Pages. As páginas de políticas são modelos: peça a revisão de um advogado ou contador."));
+    c.appendChild(el("div", "adm-nota", "Lembrete: o GitHub Pages não permite lojas de verdade (uso comercial). Para vender, publique os mesmos arquivos no Cloudflare Pages. As páginas de políticas são modelos: peça a revisão de um advogado ou contador."));
     return c;
   }
 
@@ -450,7 +450,7 @@
     var cx = el("div", "campo"); cx.appendChild(el("span", "campo__rotulo", " ")); cx.appendChild(hojeBtn); d.appendChild(cx);
     a.appendChild(el("h3", "", "Políticas"));
     a.appendChild(d);
-    a.appendChild(el("div", "nota", "As páginas de Trocas, Privacidade e Termos são modelos preenchidos com estes dados. Peça a revisão de um advogado ou contador antes de vender."));
+    a.appendChild(el("div", "adm-nota", "As páginas de Trocas, Privacidade e Termos são modelos preenchidos com estes dados. Peça a revisão de um advogado ou contador antes de vender."));
     return a;
   }
 
