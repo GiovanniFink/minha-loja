@@ -47,6 +47,8 @@
   </header>
 
   <main>
+    <noscript><p class="aviso-js">Para ver os produtos e montar o pedido, ative o JavaScript no seu navegador.</p></noscript>
+
     <section class="hero" id="inicio">
       <div class="container hero__grade">
         <div class="hero__texto">
@@ -64,7 +66,7 @@
           <div class="hero__cartao hero__cartao--a" id="heroA"></div>
           <div class="hero__cartao hero__cartao--b" id="heroB"></div>
           <div class="hero__chip">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.500l1.600-5.400A8.500 8.500 0 1 1 21 11.500Z"/></svg>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
             Pedido pelo WhatsApp
           </div>
         </div>
@@ -75,7 +77,7 @@
       <div class="container">
         <div class="secao__cab">
           <h2>Produtos</h2>
-          <p class="secao__sub">Toque em adicionar e finalize quando quiser.</p>
+          <p class="secao__sub">Toque em um produto para ver fotos, detalhes e avaliações.</p>
         </div>
 
         <div class="filtros">
@@ -84,8 +86,17 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" id="busca" placeholder="Buscar produto" autocomplete="off">
           </label>
-          <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+          <label class="ordem">
+            <span class="sr-only">Ordenar por</span>
+            <select id="ordem">
+              <option value="padrao">Em destaque</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="nota">Melhor avaliados</option>
+            </select>
+          </label>
         </div>
+        <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
 
         <div class="grade" id="grade" aria-live="polite"></div>
         <p class="vazio" id="vazio" hidden>Nenhum produto encontrado. Tente outra busca.</p>
@@ -100,10 +111,21 @@
         </div>
         <ol class="passos">
           <li class="passo reveal"><span class="passo__num">1</span><h3>Escolha</h3><p>Navegue pelos produtos e adicione ao carrinho.</p></li>
-          <li class="passo reveal"><span class="passo__num">2</span><h3>Envie o pedido</h3><p>Toque em finalizar: a mensagem já sai pronta no WhatsApp.</p></li>
-          <li class="passo reveal"><span class="passo__num">3</span><h3>Combine e receba</h3><p data-site="pagamento"></p></li>
+          <li class="passo reveal"><span class="passo__num">2</span><h3>Envie o pedido</h3><p>Informe o CEP, veja o frete e toque em finalizar: a mensagem já sai pronta no WhatsApp.</p></li>
+          <li class="passo reveal"><span class="passo__num">3</span><h3>Combine e receba</h3><p data-site="pagamento.texto"></p></li>
         </ol>
-        <p class="nota" data-site="entrega"></p>
+        <p class="nota" id="notaEntrega"></p>
+
+        <div class="acompanhar reveal" id="acompanhar" hidden>
+          <div>
+            <h3>Acompanhe seu pedido</h3>
+            <p id="acompanharTexto"></p>
+          </div>
+          <div class="acompanhar__botoes">
+            <a class="btn btn--primario" id="acompanharBtn" target="_blank" rel="noopener" hidden></a>
+            <a class="btn btn--contorno" id="acompanharWhats" target="_blank" rel="noopener" hidden>Falar sobre meu pedido</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -133,17 +155,38 @@
   </main>
 
   <footer class="rodape">
-    <div class="container rodape__linha">
-      <div>
+    <div class="container rodape__grade">
+      <div class="rodape__col">
         <strong data-site="nome"></strong>
         <p class="rodape__peq" data-site="descricao"></p>
+        <ul class="rodape__lista" id="rodapeEmpresa"></ul>
       </div>
-      <ul class="rodape__lista" id="rodapeLista"></ul>
+      <div class="rodape__col">
+        <strong>Atendimento</strong>
+        <ul class="rodape__lista" id="rodapeContato"></ul>
+        <p class="rodape__peq" id="rodapeSac"></p>
+      </div>
+      <div class="rodape__col">
+        <strong>Políticas</strong>
+        <ul class="rodape__lista">
+          <li><a href="trocas-e-devolucoes.html">Trocas e devoluções</a></li>
+          <li><a href="politica-de-privacidade.html">Política de privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos de uso e compra</a></li>
+        </ul>
+      </div>
     </div>
     <div class="container rodape__fim">
       <small>© <span id="ano"></span> <span data-site="nome"></span>. Todos os direitos reservados.</small>
     </div>
   </footer>
+
+  <!-- Página do produto -->
+  <dialog class="modal" id="produtoModal" aria-labelledby="pmTitulo">
+    <button class="icone-btn modal__fechar" type="button" id="pmFechar" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal__corpo" id="pmCorpo"></div>
+  </dialog>
 
   <!-- Carrinho -->
   <div class="fundo" id="fundo" hidden></div>
@@ -159,14 +202,40 @@
       <ul class="itens" id="itens"></ul>
     </div>
     <div class="carrinho__pe" id="carrinhoPe" hidden>
-      <div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+      <div class="frete" id="freteBloco">
+        <label class="campo">
+          <span>CEP de entrega</span>
+          <div class="campo__linha">
+            <input type="text" id="cepCliente" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000">
+            <button class="btn btn--contorno btn--peq" type="button" id="calcularFrete">Calcular</button>
+          </div>
+        </label>
+        <label class="marcar" id="retiradaLinha" hidden>
+          <input type="checkbox" id="retirada"> <span id="retiradaTexto"></span>
+        </label>
+        <p class="frete__info" id="freteInfo"></p>
+      </div>
+
+      <fieldset class="pagar" id="pagarBloco" hidden>
+        <legend>Como prefere pagar?</legend>
+        <label class="marcar"><input type="radio" name="pagar" value="pix" checked> <span id="pagarPixTxt">Pix</span></label>
+        <label class="marcar"><input type="radio" name="pagar" value="cartao"> <span id="pagarCartaoTxt">Cartão</span></label>
+      </fieldset>
+
+      <dl class="totais">
+        <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+        <div><dt>Frete</dt><dd id="freteValor">a combinar</dd></div>
+        <div class="totais__total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+      </dl>
+      <p class="totais__obs" id="totalObs" hidden></p>
+
       <label class="campo">
         <span>Seu nome (opcional)</span>
         <input type="text" id="nomeCliente" autocomplete="name" maxlength="60">
       </label>
       <label class="campo">
         <span>Observação (opcional)</span>
-        <textarea id="obsCliente" rows="2" maxlength="200" placeholder="Ex.: cor, tamanho, horário"></textarea>
+        <textarea id="obsCliente" rows="2" maxlength="200" placeholder="Ex.: horário, ponto de referência"></textarea>
       </label>
       <a class="btn btn--primario btn--cheio" id="finalizar" target="_blank" rel="noopener" hidden>Finalizar pelo WhatsApp</a>
       <p class="nota nota--peq" id="avisoSemWhats" hidden>O pedido pelo WhatsApp será liberado em breve.</p>

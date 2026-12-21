@@ -1,7 +1,30 @@
-# Decisões
+# Decisões do projeto
 
-- **Pedido pelo WhatsApp em vez de pagamento no site.** Sem servidor nem banco, como manda o padrão. Se for preciso cobrar online, adicionar links de pagamento (Pix, Mercado Pago, Stripe) por produto no `config.js`.
-- **Produtos de exemplo sem foto.** Sem `imagem`, o card mostra a inicial do nome. Trocar pelos produtos reais.
-- **WhatsApp vazio por padrão.** Para não enviar mensagens a um número inventado; o botão de finalizar só aparece quando `whatsapp` é preenchido.
-- **Visual neutro (off-white, grafite e laranja-avermelhado, fontes Sora e Inter).** Cores nas variáveis de `:root` em `css/site.css`.
-- **Carrinho salvo em `localStorage`** (com try/catch), só no aparelho do cliente.
+## Stack
+HTML/CSS/JS puros, sem build e sem CDN, seguindo o guia de práticas do irmão. Fontes Sora e Inter (WOFF2, subset latin) servidas localmente.
+
+## Pedido por WhatsApp
+Sem backend nem gateway. O carrinho gera uma mensagem para `wa.me` com itens, frete, forma de pagamento e total. Pagamento combinado na conversa ou via `linkPagamento` (link de pagamento do banco/gateway) por produto.
+
+## Pagamento
+Pix com desconto percentual (`pagamento.pixDesconto`) e parcelamento calculado em `pagamento.parcelas` (máximo, parcela mínima, sem juros). A cobrança real é feita fora do site.
+
+## Frete
+Sem API externa: faixas de CEP em `frete.regras` (valor e prazo), frete grátis acima de um valor e retirada na loja. CEP fora das faixas: o cliente é orientado a falar com a loja.
+
+## Página do produto
+Janela `<dialog>` com link direto `#produto-ID`. Variações, estoque (limita a quantidade no carrinho), ficha técnica e avaliações vêm do config.
+
+## Conteúdo que não vem pronto
+Avaliações, depoimentos, regras de frete e dados da empresa começam vazios. Mostrar conteúdo falso como se fosse real é enganoso e ilegal.
+
+## Páginas legais
+Modelos com base no Decreto 7.962/2013, CDC (art. 49 e 18/26) e LGPD, preenchidos por `js/legal.js` a partir do config. Devem ser revisados por advogado/contador. Sem cookies de rastreamento, por isso não há banner de cookies; se adicionar análise ou pixels, incluir banner com consentimento e atualizar a política.
+
+## Hospedagem
+GitHub Pages só para testes (os termos dele proíbem e-commerce). Para vender: Cloudflare Pages. O Vercel Hobby é não comercial.
+
+## Pendências do dono da loja
+- Preencher `whatsapp`, `empresa`, `endereco`, produtos reais, fotos, frete e pagamento
+- Definir emissão de nota fiscal com o contador
+- Trocar o token de acesso do GitHub usado no `git push` por um novo (apagar o antigo em github.com/settings/tokens)

@@ -1,10 +1,18 @@
-# CLAUDE.md
+# CLAUDE.md – regras deste projeto (loja online estática)
 
-Site estático de vendas (HTML, CSS e JS puros, sem build, sem CDN). Interface, mensagens e commits em português do Brasil.
+## Regras
+- HTML, CSS e JS puros. Sem build, sem framework, sem CDN.
+- Fontes e imagens dentro do projeto. Caminhos sempre relativos (nunca começar com `/`).
+- Toda a configuração fica em `js/config.js` (`window.SITE`). Campo vazio esconde o elemento.
+- Sem scripts inline. Scripts em `js/`.
+- Contato e pedidos por WhatsApp (`wa.me`). Pagamento por Pix/cartão combinado na conversa ou por `linkPagamento` do produto.
+- Respeitar `prefers-reduced-motion`.
+- Conferir em 375 px e 1280 px, sem erros no console, sem rolagem horizontal.
+- Visual próprio, interface em português do Brasil.
+- Nunca colocar avaliações, depoimentos, preços de frete ou dados de empresa inventados como padrão.
+- O carrinho usa `localStorage` (chave `loja-carrinho-v2`) sempre dentro de try/catch.
 
-- Todo ajuste de conteúdo vai em `js/config.js` (window.SITE). Campo vazio esconde o elemento.
-- Caminhos sempre relativos (GitHub Pages serve dentro de /nome-do-repositorio/).
-- Sem script inline nem `onclick=`; todo JS em arquivo. Dados do config entram no DOM com `textContent`, nunca `innerHTML`.
-- Pedido: o carrinho monta a mensagem e abre `wa.me`. Não guardamos dados de clientes (o carrinho fica só no `localStorage` do aparelho).
-- Respeitar `prefers-reduced-motion`. Conferir em 375 px e 1280 px a cada entrega.
-- Fontes em `fonts/` (WOFF2 de Sora e Inter, via @fontsource-variable).
+## Ao mudar algo
+- Atualizar `README.md` e `docs/DECISOES.md`.
+- Se mudar dados coletados, cookies ou terceiros, atualizar `politica-de-privacidade.html`.
+- Teste local: `python3 -m http.server 8000`.

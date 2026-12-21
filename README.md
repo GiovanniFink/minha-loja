@@ -1,54 +1,66 @@
-# Loja online (site estático)
+# Minha Loja – site de vendas online
 
-Site de vendas em HTML, CSS e JavaScript puros: catálogo, busca, filtro por categoria, carrinho e pedido finalizado pelo WhatsApp. Sem servidor, sem banco, sem build e sem CDN.
+Loja estática em HTML, CSS e JavaScript puros. Sem build, sem CDN, sem servidor.
+Os pedidos são enviados por WhatsApp (`wa.me`) e o carrinho fica salvo no aparelho do cliente.
 
-## Como ver no computador
+Endereço atual (teste): https://giovannifink.github.io/minha-loja/
 
-Dentro desta pasta, escolha uma forma:
+## O que tem
 
-- Python: `python -m http.server 8081` (Mac/Linux: `python3`) e abra http://localhost:8081
-- VS Code: extensão **Live Server**, botão *Go Live*
-- Docker (opcional): `docker compose up` com um `docker-compose.yml` nginx apontando para esta pasta
-
-Para ver no celular: mesmo Wi-Fi, abra `http://IP-DO-COMPUTADOR:8081`.
-
-## O que trocar (tudo em `js/config.js`)
-
-1. `nome`, `slogan`, `descricao` e os textos do `hero`
-2. `whatsapp` (formato `5511999999999`). Enquanto vazio, o botão "Finalizar pelo WhatsApp" fica escondido
-3. `produtos`: nome, descrição, preço, categoria e imagem (ponha as fotos em `img/` e use caminho relativo, ex.: `img/camiseta.jpg`)
-4. `instagram`, `facebook`, `email`, `endereco`, `horario`, `faq`, `depoimentos`
-
-Campo vazio faz a parte correspondente sumir.
-
-Também troque: `<title>` e textos de `og:` no `index.html`, as cores em `:root` do `css/site.css` e a imagem `img/compartilhar.png` (1200x630). Depois de publicar, coloque o endereço completo no `og:image`.
+- Catálogo com busca, categorias, ordenação e filtro de promoções
+- Página do produto (janela): galeria, variações (tamanho/cor), estoque, ficha técnica, avaliações, link direto `#produto-ID`
+- Preço no Pix com desconto e parcelamento calculado
+- Carrinho com frete por faixa de CEP, retirada na loja e escolha Pix/cartão
+- Mensagem do pedido pronta para o WhatsApp (itens, frete, pagamento e total)
+- Seção "Acompanhar pedido", dúvidas frequentes e depoimentos (só aparecem se preenchidos)
+- Rodapé com dados da empresa e páginas de Trocas e devoluções, Privacidade e Termos
 
 ## Estrutura
 
-```text
-index.html        página única
-css/site.css      estilos (cores e fontes nas variáveis de :root)
-js/config.js      único arquivo de ajustes (window.SITE)
-js/inicio.js      marca que o JavaScript está ligado
-js/site.js        catálogo, carrinho, menu, FAQ
-img/              favicon, imagem de compartilhamento, fotos dos produtos
-fonts/            Sora e Inter (WOFF2)
-.nojekyll         necessário para o GitHub Pages
+```
+index.html                    loja
+trocas-e-devolucoes.html      política de trocas (CDC)
+politica-de-privacidade.html  LGPD
+termos-de-uso.html            termos de uso e compra
+css/site.css                  estilos
+js/config.js                  TODA a configuração (edite só este arquivo)
+js/site.js                    lógica da loja
+js/legal.js                   preenche as páginas legais com os dados do config
+js/inicio.js                  marca que o JS está ligado
+fonts/ img/                   fontes e imagens locais
+docs/DECISOES.md              decisões do projeto
 ```
 
-## Publicar no GitHub Pages
+## Como configurar
 
-1. Crie um repositório público no GitHub.
-2. Na pasta: `git init`, `git add .`, `git commit -m "Primeira versão da loja"`, `git branch -M main`, `git remote add origin https://github.com/SEU-USUARIO/NOME.git`, `git push -u origin main`
-3. No repositório: *Settings → Pages → Deploy from a branch → main → / (root)*.
-4. O endereço sai em 1 a 2 minutos: `https://SEU-USUARIO.github.io/NOME/`
+Abra `js/config.js` e preencha. Campo vazio = o elemento some do site.
 
-Todos os caminhos são relativos (nunca começam com `/`), por isso funciona dentro de `/NOME/`.
+1. `whatsapp` (com 55 + DDD, só números): sem ele o botão de enviar pedido fica oculto
+2. `empresa` (razão social e CNPJ ou CPF) e `endereco`: a lei exige esses dados no site
+3. `produtos`: nome, preço, `precoAntigo`, `imagem`/`imagens`, `variacoes`, `estoque`, `ficha`, `avaliacoes`
+4. `pagamento` (desconto do Pix, parcelas), `frete` (`regras` por CEP, `gratisAcima`, `retirada`), `trocas`, `rastreio`
+5. `faq` e `depoimentos`. Só coloque avaliações e depoimentos reais.
 
-Para loja de cliente real, prefira Cloudflare Pages ou Netlify.
+Fotos: coloque em `img/` e use caminho relativo (`img/produto-01.jpg`). Prefira WebP/JPG de até 150 KB.
 
-## Pendências
+## Testar no seu computador
 
-- Colocar o WhatsApp definitivo, os produtos reais e as fotos
-- Definir cores e logo da marca
-- Trocar a imagem de compartilhamento
+Extraia tudo e abra `index.html`, ou rode na pasta do projeto: `python3 -m http.server 8000` e acesse http://localhost:8000.
+
+## Publicar / atualizar
+
+No terminal, dentro da pasta do projeto:
+
+```
+git add .
+git commit -m "descreva o que mudou"
+git push
+```
+
+O GitHub Pages atualiza em 1 a 2 minutos (use Ctrl+F5 para ver a versão nova).
+
+## Aviso importante
+
+- O GitHub Pages não permite uso comercial/e-commerce nos termos dele. Serve para testes. Para vender de verdade, migre para Cloudflare Pages (ou hospedagem própria), mantendo os mesmos arquivos.
+- As páginas legais são modelos. Revise com um advogado e com o contador (inclusive a emissão de nota fiscal conforme o regime tributário).
+- Se adicionar análise de visitas, pixel ou outros cookies, atualize a política de privacidade e inclua um aviso de cookies com consentimento.
