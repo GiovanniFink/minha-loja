@@ -16,3 +16,10 @@
 - Atualizar `README.md` e `docs/DECISOES.md`.
 - Se mudar dados coletados, cookies ou terceiros, atualizar `politica-de-privacidade.html`.
 - Teste local: `python3 -m http.server 8000`.
+
+## Painel (admin.html)
+- Edita `js/config.js` por formulários e grava direto na pasta (File System Access API, Chrome/Edge). Sem servidor.
+- Ao salvar também atualiza título/descrição/og do `index.html`, `sitemap.xml` e `robots.txt` (se `url` estiver preenchida).
+- Campos novos no config precisam de um campo correspondente em `js/admin.js`; o que o painel não mostra é preservado ao salvar.
+- `admin.html` é `noindex` e não tem link no site.
+- `publicar.sh` faz add, commit e push.

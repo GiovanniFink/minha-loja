@@ -463,6 +463,19 @@
       comprar.href = p.linkPagamento; comprar.target = "_blank"; comprar.rel = "noopener noreferrer";
       acoes.appendChild(comprar);
     }
+    var compart = el("button", "btn btn--fantasma", "Compartilhar");
+    compart.type = "button";
+    compart.addEventListener("click", function () {
+      var link = location.origin + location.pathname + "#produto-" + encodeURIComponent(p.id);
+      if (navigator.share) {
+        navigator.share({ title: p.nome, text: p.nome + " – " + reais(p.preco), url: link }).catch(function () { /* cancelado */ });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { aviso.textContent = "Link copiado!"; }, function () { aviso.textContent = link; });
+      } else aviso.textContent = link;
+    });
+    acoes.appendChild(compart);
     info.appendChild(acoes);
     grade.appendChild(info);
     pmCorpo.appendChild(grade);
@@ -805,6 +818,37 @@
 
   carregar();
   desenharCarrinho();
+
+  /* dados estruturados para o Google (produtos com preço e disponibilidade) */
+  (function dadosEstruturados() {
+    try {
+      var base = location.href.split("#")[0];
+      var abs = function (u) { return new URL(u, base).href; };
+      var grafo = [{ "@type": "Store", name: S.nome, url: base }];
+      if (S.descricao) grafo[0].description = S.descricao;
+      if (S.endereco) grafo[0].address = S.endereco;
+      produtos.forEach(function (p) {
+        var item = { "@type": "Product", name: p.nome, offers: {
+          "@type": "Offer", priceCurrency: "BRL", price: num(p.preco).toFixed(2), url: base + "#produto-" + encodeURIComponent(p.id),
+          availability: "https://schema.org/" + (p.esgotado || (p.estoque != null && p.estoque !== "" && num(p.estoque) <= 0) ? "OutOfStock" : "InStock")
+        } };
+        if (p.descricao) item.description = p.descricao;
+        if (p.categoria) item.category = p.categoria;
+        var imgs = imagensDe(p).map(abs);
+        if (imgs.length) item.image = imgs;
+        var av = (p.avaliacoes || []).filter(function (a) { return num(a.nota) > 0; });
+        if (av.length) {
+          var soma = av.reduce(function (t, a) { return t + num(a.nota); }, 0);
+          item.aggregateRating = { "@type": "AggregateRating", ratingValue: (soma / av.length).toFixed(1), reviewCount: av.length };
+        }
+        grafo.push(item);
+      });
+      var tag = document.createElement("script");
+      tag.type = "application/ld+json";
+      tag.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": grafo });
+      document.head.appendChild(tag);
+    } catch (e) { /* não impede o site de funcionar */ }
+  })();
 
   /* abrir produto pelo link (#produto-ID) */
   function abrirPeloLink() {

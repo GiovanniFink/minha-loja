@@ -21,6 +21,15 @@ Avaliações, depoimentos, regras de frete e dados da empresa começam vazios. M
 ## Páginas legais
 Modelos com base no Decreto 7.962/2013, CDC (art. 49 e 18/26) e LGPD, preenchidos por `js/legal.js` a partir do config. Devem ser revisados por advogado/contador. Sem cookies de rastreamento, por isso não há banner de cookies; se adicionar análise ou pixels, incluir banner com consentimento e atualizar a política.
 
+## Painel local em vez de CMS
+Para o dono editar sem código e sem servidor: `admin.html` usa a File System Access API para ler e escrever `js/config.js` e as fotos na pasta do projeto. Fotos viram WebP de até 1000 px. Sem banco de dados nem login (nada fica no ar). Limitação: só Chrome/Edge salvam direto; nos outros o painel baixa os arquivos.
+
+## Publicação
+`publicar.sh` (add, commit, push). O Pages publica a partir da branch `main`.
+
+## SEO e prévias
+`index.html` é estático, então título e prévias de link (og:) são reescritos pelo painel ao salvar. Dados estruturados (schema.org Product) são gerados no navegador por `js/site.js`. `sitemap.xml` e `robots.txt` são gerados quando `url` está preenchida.
+
 ## Hospedagem
 GitHub Pages só para testes (os termos dele proíbem e-commerce). Para vender: Cloudflare Pages. O Vercel Hobby é não comercial.
 

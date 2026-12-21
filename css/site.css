@@ -79,6 +79,8 @@ button { font: inherit; color: inherit; }
 .btn--contorno:hover { background: var(--tinta); color: #fff; }
 .btn--claro { background: #fff; color: var(--tinta); }
 .btn--claro:hover { background: var(--destaque-claro); }
+.btn--fantasma { background: transparent; color: var(--tinta-2); border-color: var(--linha); }
+.btn--fantasma:hover { border-color: var(--tinta); color: var(--tinta); }
 .btn--cheio { width: 100%; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 .link { background: none; border: 0; padding: 8px; cursor: pointer; color: var(--tinta-3); text-decoration: underline; width: 100%; }
