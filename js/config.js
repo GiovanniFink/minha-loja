@@ -111,12 +111,12 @@ window.SITE = {
     - destaque: true mostra a etiqueta "Destaque"; esgotado: true desativa a compra
   */
   produtos: [
-    { id: "p1", nome: "Produto exemplo 01", descricao: "Descrição curta do produto, com o que ele tem de melhor.", detalhes: ["Use este espaço para contar a história do produto, para que serve e por que o cliente deve escolhê-lo.", "Informe materiais, cuidados e o que acompanha a embalagem."], ficha: { "Material": "Exemplo", "Garantia": "Exemplo" }, preco: 49.9, precoAntigo: 59.9, categoria: "Categoria A", imagem: "", destaque: true, variacoes: [{ nome: "Tamanho", opcoes: ["P", "M", "G"] }], estoque: 4 },
-    { id: "p2", nome: "Produto exemplo 02", descricao: "Explique em uma ou duas linhas para que serve.", preco: 89.0, categoria: "Categoria A", imagem: "" },
-    { id: "p3", nome: "Produto exemplo 03", descricao: "Um bom texto vende mais que uma foto sozinha.", preco: 129.9, categoria: "Categoria B", imagem: "", destaque: true, variacoes: [{ nome: "Cor", opcoes: ["Preto", "Branco"] }] },
-    { id: "p4", nome: "Produto exemplo 04", descricao: "Informe tamanho, cor ou sabor quando fizer sentido.", preco: 24.5, categoria: "Categoria B", imagem: "" },
-    { id: "p5", nome: "Produto exemplo 05", descricao: "Produto com estoque acabado fica visível, mas sem compra.", preco: 69.0, categoria: "Categoria C", imagem: "", esgotado: true },
-    { id: "p6", nome: "Produto exemplo 06", descricao: "Use a mesma categoria para agrupar e filtrar na loja.", preco: 39.9, precoAntigo: 49.9, categoria: "Categoria C", imagem: "" }
+    { id: "p1", nome: "Camiseta Algodão Essencial", descricao: "Camiseta de algodão macio, corte reto e acabamento reforçado.", detalhes: ["Camiseta de uso diário, confortável e fácil de combinar. Tecido macio, que não encolhe na lavagem.", "Modelagem unissex. Lavar do avesso, em água fria."], ficha: { "Material": "100% algodão", "Modelagem": "Unissex", "Garantia": "30 dias" }, preco: 49.9, precoAntigo: 59.9, categoria: "Vestuário", imagem: "img/produto-01.svg", imagens: ["img/produto-01.svg", "img/produto-01b.svg"], destaque: true, variacoes: [{ nome: "Tamanho", opcoes: ["P", "M", "G"] }], estoque: 4 },
+    { id: "p2", nome: "Caneca Cerâmica 300 ml", descricao: "Caneca resistente, boa para café, chá e chocolate quente.", preco: 89.0, categoria: "Casa", imagem: "img/produto-02.svg" },
+    { id: "p3", nome: "Fone de Ouvido Bluetooth", descricao: "Som claro, bateria para o dia todo e almofadas confortáveis.", preco: 129.9, categoria: "Acessórios", imagem: "img/produto-03.svg", imagens: ["img/produto-03.svg", "img/produto-03b.svg"], destaque: true, variacoes: [{ nome: "Cor", opcoes: ["Preto", "Branco"] }] },
+    { id: "p4", nome: "Vela Aromática de Baunilha", descricao: "Vela de cera vegetal em pote de vidro, com cerca de 40 horas de duração.", preco: 24.5, categoria: "Casa", imagem: "img/produto-04.svg" },
+    { id: "p5", nome: "Garrafa Térmica 500 ml", descricao: "Mantém a bebida gelada por 12 horas ou quente por 6 horas.", preco: 69.0, categoria: "Acessórios", imagem: "img/produto-05.svg", esgotado: true },
+    { id: "p6", nome: "Ecobag de Algodão Cru", descricao: "Sacola reforçada para compras, estudos e passeios.", preco: 39.9, precoAntigo: 49.9, categoria: "Vestuário", imagem: "img/produto-06.svg" }
   ],
 
   beneficios: [
